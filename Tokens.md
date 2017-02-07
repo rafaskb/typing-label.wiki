@@ -1,0 +1,172 @@
+- [Colors](#colors)
+- [Text Speed](#text-speed)
+- [Special Effects](#special-effects)
+  - [Jump](#jump)
+  - [Shake](#shake)
+  - [Wave](#wave)
+- [Runtime Events](#runtime-events)
+- [Variables](#variables)
+- [Others](#others)
+- [Complete list](#complete-list)
+
+# Introduction
+
+Tokens give you the power to control the text the way you want, and they're really easy to implement. All you need is to include them in your text string, like this:
+
+```java
+String text = "{COLOR=RED}Hello, {WAIT}{SLOW}world!";
+TypingLabel label = new TypingLabel(text, skin);
+```
+
+**Arguments:** Note that some tokens make use of one or more arguments, however they are all optional. See each section to see their default values.
+
+----
+
+# Tokens
+
+## Colors
+
+Color tokens change the text color from that point forward. Use **`{CLEARCOLOR}`** to reset the text color, white by default.
+
+> **Usage:** `{COLOR=name}` or `{COLOR=#hexcode}`
+> - **name**: Sets the color of the text to the given name. [See accepted values](https://github.com/libgdx/libgdx/blob/master/gdx/src/com/badlogic/gdx/graphics/Colors.java).
+> - **hexcode**: Sets the color of the text to the given hex code. Accepted formats are #RRGGBBAA, where AA is optional and defaults to 0xFF.
+
+**Note:** Color tokens are just another way of using [libGDX's Color Markup Language](https://github.com/libgdx/libgdx/wiki/Color-Markup-Language), and can be replaced by regular markup tokens if you want.
+
+
+## Text Speed
+
+Speed tokens change the text speed to a certain factor, or restores the normal speed if no arguments are used.
+
+> **Usage:** `{SPEED=factor}`
+> - **distance**: Changes the speed of the text to the given factor, relative to the default speed. e.g. 2 makes the text go twice as fast, while 0.1 makes it super slow.
+>
+> **Aliases:**
+> - **`{SLOWER}`**: Equivalent to `{SPEED=0.5}`.
+> - **`{SLOW}`**: Equivalent to `{SPEED=0.66}`.
+> - **`{NORMAL}`**: Restores the text's default speed. Equivalent to `{SPEED=1}` or `{SPEED}`.
+> - **`{FAST}`**: Equivalent to `{SPEED=2}`.
+> - **`{FASTER}`**: Equivalent to `{SPEED=4}`.
+
+## Special Effects
+
+Make words shake, jump, walk in a sine wave. Perfect to give emphasis to certain words or phrases.
+All effect tokens allow you to use arguments to control their behavior. Note that all arguments are 1 by default, except for `duration` which is -1 to indicate an infinite effect.
+
+### JUMP
+
+Makes the text jump and falls back to the original position, as if there was gravity. Use **`{ENDJUMP}`** to end this effect.
+
+> **Usage:** `{JUMP=distance;frequency;intensity;duration}`, or just `{JUMP}`
+> - **distance**: How high the letters should jump. By default they jump a little higher than the line height.
+> - **frequency**: How frequently the wave pattern repeats. Longer values mean each letter will jump on their own times, almost like a domino effect, while shorter values will give the impression words are jumping as a whole.
+> - **intensity**: How fast the letters should move. Lower values give an impression of low gravity.
+> - **duration**: -1 by default (infinite). Determines how long the effect should last after it begins, in seconds.
+
+
+### SHAKE
+
+Shakes the text in a random pattern. Use **`{ENDSHAKE}`** to end this effect.
+
+> **Usage:** `{SHAKE=distance;intensity;duration}`, or just `{SHAKE}`
+> - **distance**: How far the letters should move.
+> - **intensity**: How fast the letters should move. Higher values will make them completely random, while lower values will make the movement smooth.
+> - **duration**: -1 by default (infinite). Determines how long the effect should last after it begins, in seconds.
+
+
+### WAVE
+
+Moves the text vertically in a sine wave pattern. Use **`{ENDWAVE}`** to end this effect.
+
+> **Usage:** `{WAVE=distance;frequency;intensity;duration}`, or just `{WAVE}`
+> - **distance**: How far the letters should move from their original position.
+> - **frequency**: How frequently the wave pattern repeats. Longer values mean each letter will move on their own times, almost like a domino effect, while shorter values will give the impression words are moving as a whole.
+> - **intensity**: How fast the letters should move.
+> - **duration**: -1 by default (infinite). Determines how long the effect should last after it begins, in seconds.
+
+----
+
+## Runtime Events
+
+You can use event tokens to be notified when that exact part of the text is processed. Really handy if you want to spawn fire particles or play a sound when a certain word appears.
+
+To use events, simply put an event token in the middle of the text and set a listener to the label.
+
+```java
+// Create text with events
+String text = "{SPEED=0.25}This is an {EVENT=event_name}example of "
+    + "how to {EVENT=spawn_fire}fire {EVENT=play_sound}events!";
+
+TypingLabel label = new TypingLabel(text, skin);
+
+// Create a TypingListener to listen to events as they're fired
+label.setTypingListener(new TypingListener() {
+    public void event (String event)  {
+        System.out.println("Received text event: " + event);
+    }
+
+    public void end () {
+        System.out.println("This is called when the text reaches the end.");
+    }
+});
+```
+
+## Variables
+
+Variable tokens are replaced by any values you assign at runtime. e.g. you can create a text `Hello {VAR=name}!` and set the variable value with `label.setVariable("name", "Mr. Bob")`.
+
+```java
+// Create some text with tokens
+String text = "Would you like to buy {VAR=item} for only {VAR=price}?";
+
+// Create a TypingLabel instance with your custom text
+TypingLabel label = new TypingLabel(text, skin);
+
+// Optionally assign variables to replace {VAR} tokens
+label.setVariable("item", "an Obsidian Sword");
+label.setVariable("price", "25,000 coins");
+
+// Add the actor to any widget like you normally would
+stage.add(label);
+```
+
+## Others
+
+### WAIT
+
+Waits a few seconds before showing the rest of the text. The default value is 0.25.
+
+> **Usage:** `{WAIT=seconds}` or `{WAIT}`
+
+
+### RESET
+
+Resets the text to the default speed and color, and end all active effects.
+
+> **Usage:** `{RESET}`
+
+----
+
+# Complete List
+
+| Token | Description |
+| --- | --- |
+| {WAIT} | Pauses the text for the specified amount of seconds, or 250 milliseconds by default.  |
+| {SPEED} | Changes the speed of the text to the given factor, relative to the default speed. |
+| {SLOWER} | Equivalent to {SPEED=0.5}. |
+| {SLOW} | Equivalent to {SPEED=0.66}. |
+| {NORMAL} | Restores the text's default speed. Equivalent to {SPEED=1} or {SPEED}. |
+| {FAST} | Equivalent to {SPEED=2}. |
+| {FASTER} | Equivalent to {SPEED=4}. |
+| {COLOR} | Sets the color of the text to the given name or hexadecimal value (RRGGBB or RRGGBBAA). |
+| {CLEARCOLOR} | Sets the color of the text to the Clear Color value, which can be configured either globally or per label instance. Defaults to white. |
+| {VAR} | Replaces the token with the value assigned to the variable name via `label.setVariable(key, value)`. |
+| {EVENT} | Fires an event with the same name that can be caught with a `TypingListener`. |
+| {JUMP} | Makes the text jump and fall back to the original position, as if there was gravity. |
+| {ENDJUMP} | Ends the jump effect. |
+| {SHAKE} | Shakes the text in a random pattern. |
+| {ENDSHAKE} | Ends the shake effect. |
+| {WAVE} | Moves the text vertically in a sine wave pattern. |
+| {ENDWAVE} | Ends the wave effect. |
+| {RESET} | Resets the text to the default speed and color, and end all active effects. |
