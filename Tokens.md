@@ -91,45 +91,21 @@ Moves the text vertically in a sine wave pattern. Use **`{ENDWAVE}`** to end thi
 
 You can use event tokens to be notified when that exact part of the text is processed. Really handy if you want to spawn fire particles or play a sound when a certain word appears.
 
-To use events, simply put an event token in the middle of the text and set a listener to the label.
+> **Usage:** `{EVENT=name}`
+> - **name**: Name of the event that should be passed at runtime. If none, the value will be `null.`
 
-```java
-// Create text with events
-String text = "{SPEED=0.25}This is an {EVENT=event_name}example of "
-    + "how to {EVENT=spawn_fire}fire {EVENT=play_sound}events!";
+_See more at the [Examples](https://github.com/rafaskb/typing-label/wiki/Examples#listening-to-events) page._
 
-TypingLabel label = new TypingLabel(text, skin);
-
-// Create a TypingListener to listen to events as they're fired
-label.setTypingListener(new TypingListener() {
-    public void event (String event)  {
-        System.out.println("Received text event: " + event);
-    }
-
-    public void end () {
-        System.out.println("This is called when the text reaches the end.");
-    }
-});
-```
 
 ## Variables
 
 Variable tokens are replaced by any values you assign at runtime. e.g. you can create a text `Hello {VAR=name}!` and set the variable value with `label.setVariable("name", "Mr. Bob")`.
 
-```java
-// Create some text with tokens
-String text = "Would you like to buy {VAR=item} for only {VAR=price}?";
+> **Usage:** `{VAR=name}`
+> - **name**: Name of the variable that should be replaced at runtime.
 
-// Create a TypingLabel instance with your custom text
-TypingLabel label = new TypingLabel(text, skin);
+_See more at the [Examples](https://github.com/rafaskb/typing-label/wiki/Examples#using-variables) page._
 
-// Optionally assign variables to replace {VAR} tokens
-label.setVariable("item", "an Obsidian Sword");
-label.setVariable("price", "25,000 coins");
-
-// Add the actor to any widget like you normally would
-stage.add(label);
-```
 
 ## Others
 
