@@ -52,6 +52,24 @@ label.setVariable("price", "25,000 coins");
 stage.add(label);
 ```
 
+Alternatively you can replace replace tokens by using a listener call if you need more flexibility:
+
+```java
+String text = "Would you like to buy {VAR=item} for only {VAR=price}?";
+TypingLabel label = new TypingLabel(text, skin);
+
+// Create a TypingListener to listen to variable replacements
+label.setTypingListener(new TypingAdapter() {
+    public String variableReplacement (String variable)  {
+        if("item".equals(variable)) return "an Obsidian Sword";
+        if("price".equals(variable)) return "{SHAKE}25,000 coins{ENDSHAKE}";
+        return "-- Unknown Variable --";
+    }
+});
+
+stage.add(label);
+```
+
 ## Listening to Events:
 
 You can use event tokens to be notified when that exact part of the text is processed. Really handy if you want to spawn fire particles or play a sound when a certain word appears.
