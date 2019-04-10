@@ -3,6 +3,7 @@
 - [Special Effects](#special-effects)
   - [Jump](#jump)
   - [Shake](#shake)
+  - [Sick](#sick)
   - [Wave](#wave)
 - [Runtime Events](#runtime-events)
 - [Variables](#variables)
@@ -70,6 +71,16 @@ Makes the text jump and falls back to the original position, as if there was gra
 Shakes the text in a random pattern. Use **`{ENDSHAKE}`** to end this effect.
 
 > **Usage:** `{SHAKE=distance;intensity;duration}`, or just `{SHAKE}`
+> - **distance**: How far the letters should move.
+> - **intensity**: How fast the letters should move. Higher values will make them completely random, while lower values will make the movement smooth.
+> - **duration**: -1 by default (infinite). Determines how long the effect should last after it begins, in seconds.
+
+
+### SICK
+
+Drips the text in a random pattern, as if the speaker is sick. Use **`{ENDSICK}`** to end this effect.
+
+> **Usage:** `{SHAKE=distance;intensity;duration}`, or just `{SICK}`
 > - **distance**: How far the letters should move.
 > - **intensity**: How fast the letters should move. Higher values will make them completely random, while lower values will make the movement smooth.
 > - **duration**: -1 by default (infinite). Determines how long the effect should last after it begins, in seconds.
@@ -143,6 +154,8 @@ Resets the text to the default speed and color, and end all active effects.
 | {ENDJUMP} | Ends the jump effect. |
 | {SHAKE} | Shakes the text in a random pattern. |
 | {ENDSHAKE} | Ends the shake effect. |
+| {SICK} | Drips the text in a random pattern, as if the speaker is sick. |
+| {ENDSICK} | Ends the sick effect. |
 | {WAVE} | Moves the text vertically in a sine wave pattern. |
 | {ENDWAVE} | Ends the wave effect. |
 | {RESET} | Resets the text to the default speed and color, and end all active effects. |
