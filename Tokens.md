@@ -6,6 +6,7 @@
   - [Shake](#shake)
   - [Sick](#sick)
   - [Wave](#wave)
+- [Default Tokens](#default-tokens)
 - [Runtime Events](#runtime-events)
 - [Variables](#variables)
 - [Others](#others)
@@ -117,6 +118,19 @@ Moves the text vertically in a sine wave pattern. Use **`{ENDWAVE}`** to end thi
 > - **frequency**: How frequently the wave pattern repeats. Longer values mean each letter will move on their own times, almost like a domino effect, while shorter values will give the impression words are moving as a whole.
 > - **intensity**: How fast the letters should move.
 > - **duration**: -1 by default (infinite). Determines how long the effect should last after it begins, in seconds.
+
+----
+
+## Default Tokens
+
+It is possible to configure an effect to be used throughout the entire text without the need of typing it each time. Very useful to create constant effects that are applied all the time:
+
+```java
+    String defaultTokens = "{EASE=1;1}{WAVE=1;1;1;1}";
+    myTypingLabel.setDefaultToken(defaultTokens);
+```
+
+Now all your text will have these effect tokens, even after `{RESET}` calls.
 
 ----
 
