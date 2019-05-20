@@ -1,6 +1,7 @@
 - [Colors](#colors)
 - [Text Speed](#text-speed)
 - [Special Effects](#special-effects)
+  - [Ease](#ease)
   - [Jump](#jump)
   - [Shake](#shake)
   - [Sick](#sick)
@@ -55,7 +56,21 @@ Speed tokens change the text speed to a certain factor, or restores the normal s
 Make words shake, jump, walk in a sine wave. Perfect to give emphasis to certain words or phrases.
 All effect tokens allow you to use arguments to control their behavior. Note that all arguments are 1 by default, except for `duration` which is -1 to indicate an infinite effect.
 
+### EASE
+
+![](https://github.com/rafaskb/typing-label/blob/master/media/effect-ease.gif?raw=true)
+
+Moves the text vertically easing it into the final position. Doesn't repeat itself. Use **`{ENDEASE}`** to end this effect.
+
+> **Usage:** `{EASE=distance;intensity;elastic}`, or just `{EASE}`
+> - **distance**: How far the letters should move from their original position.
+> - **intensity**: How fast the letters should move.
+> - **elastic**: Whether or not an elastic interpolation should be used. Can be 0, 1, yes, no, true, false.
+
+
 ### JUMP
+
+![](https://github.com/rafaskb/typing-label/blob/master/media/effect-jump.gif?raw=true)
 
 Makes the text jump and falls back to the original position, as if there was gravity. Use **`{ENDJUMP}`** to end this effect.
 
@@ -68,6 +83,8 @@ Makes the text jump and falls back to the original position, as if there was gra
 
 ### SHAKE
 
+![](https://github.com/rafaskb/typing-label/blob/master/media/effect-shake.gif?raw=true)
+
 Shakes the text in a random pattern. Use **`{ENDSHAKE}`** to end this effect.
 
 > **Usage:** `{SHAKE=distance;intensity;duration}`, or just `{SHAKE}`
@@ -78,6 +95,8 @@ Shakes the text in a random pattern. Use **`{ENDSHAKE}`** to end this effect.
 
 ### SICK
 
+![](https://github.com/rafaskb/typing-label/blob/master/media/effect-sick.gif?raw=true)
+
 Drips the text in a random pattern, as if the speaker is sick. Use **`{ENDSICK}`** to end this effect.
 
 > **Usage:** `{SHAKE=distance;intensity;duration}`, or just `{SICK}`
@@ -87,6 +106,8 @@ Drips the text in a random pattern, as if the speaker is sick. Use **`{ENDSICK}`
 
 
 ### WAVE
+
+![](https://github.com/rafaskb/typing-label/blob/master/media/effect-wave.gif?raw=true)
 
 Moves the text vertically in a sine wave pattern. Use **`{ENDWAVE}`** to end this effect.
 
@@ -150,6 +171,8 @@ Resets the text to the default speed and color, and end all active effects.
 | {CLEARCOLOR} | Sets the color of the text to the Clear Color value, which can be configured either globally or per label instance. Defaults to white. |
 | {VAR} | Replaces the token with the value assigned to the variable name via `label.setVariable(key, value)`. |
 | {EVENT} | Fires an event with the same name that can be caught with a `TypingListener`. |
+| {EASE} | Moves the text vertically easing it into the final position. |
+| {ENDEASE} | Ends the ease effect. |
 | {JUMP} | Makes the text jump and fall back to the original position, as if there was gravity. |
 | {ENDJUMP} | Ends the jump effect. |
 | {SHAKE} | Shakes the text in a random pattern. |
