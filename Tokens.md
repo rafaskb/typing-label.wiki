@@ -10,6 +10,7 @@
 - [Variables](#variables)
 - [Others](#others)
 - [Complete list](#complete-list)
+- [Custom Effects](#custom-effects)
 
 # Introduction
 
@@ -182,3 +183,58 @@ Resets the text to the default speed and color, and end all active effects.
 | {WAVE} | Moves the text vertically in a sine wave pattern. |
 | {ENDWAVE} | Ends the wave effect. |
 | {RESET} | Resets the text to the default speed and color, and end all active effects. |
+
+----
+
+# Custom Effects
+
+It's very simple to extend TypingLabel and include your own effects! All you have to do is create a class and register it. This is how you do it:
+
+1. Create a class that extends the `Effect` class.
+2. Create a constructor that takes two arguments: TypingLabel and String[] for parameters.
+3. Override the method `onApply` and modify the glyph as you want.
+4. Register your token with `TypingConfig.registerEffect`.
+
+#### Example
+
+Lets create an effect that applies random movement to letters. Our effect has one optional parameter, `distance`, which controls how much the glyphs should move.
+
+```java
+public class RandomEffect extends Effect {
+    private static final float DEFAULT_DISTANCE  = 0.15f;
+    private float distance = 1; // How much of their height they should move
+
+    public EaseEffect(TypingLabel label, String[] params) {
+        super(label);
+
+        // Distance
+        if(params.length > 0) {
+            this.distance = paramAsFloat(params[0], 1);
+        }
+    }
+
+    @Override
+    protected void onApply(Glyph glyph, int localIndex, float delta) {
+        // Calculate offset
+        float offsetFactor = MathUtils.random() * DEFAULT_DISTANCE * distance;
+        float offsetY = getLineHeight() * offsetFactor;
+
+        // Apply changes
+        glyph.yoffset += y;
+    }
+}
+```
+
+Once our class is created, all we have to do is register it:
+
+```java
+public class MyGame implements ApplicationListener {
+    public void create () {
+        TypingConfig.registerEffect("RANDOM", "ENDRANDOM", RandomEffect.class);
+    }
+}
+```
+
+That's it! Now TypingLabel will understand the `RANDOM` and `ENDRANDOM` tokens, and pass the parameters to our class, just like the effects bundled with the library.
+
+The final step is sharing your awesome effects with the world by submitting a Pull Request! It's easy to do and everyone will love it! ❤️
