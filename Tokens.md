@@ -6,6 +6,7 @@
   - [Shake](#shake)
   - [Sick](#sick)
   - [Wave](#wave)
+  - [Wind](#wind)
 - [Default Tokens](#default-tokens)
 - [Runtime Events](#runtime-events)
 - [Variables](#variables)
@@ -119,6 +120,20 @@ Moves the text vertically in a sine wave pattern. Use **`{ENDWAVE}`** to end thi
 > - **intensity**: How fast the letters should move.
 > - **duration**: -1 by default (infinite). Determines how long the effect should last after it begins, in seconds.
 
+
+### WIND
+
+![](https://github.com/rafaskb/typing-label/blob/master/media/effect-wind.gif?raw=true)
+
+Simulates a wind effect in the text, as if it was written in a flag. Use **`{ENDWIND}`** to end this effect.
+
+> **Usage:** `{WIND=distanceX;distanceY;spacing;intensity;duration}`, or just `{WIND}`
+> - **distanceX**: How far the letters should move from their original position in the X axis.
+> - **distance**: How far the letters should move from their original position in the Y axis.
+> - **spacing**: How much space there should be between wind waves. Longer values mean each letter will move on their own times, almost like a domino effect, while shorter values will give the impression words are moving as a whole.
+> - **intensity**: How strong the wind should be.
+> - **duration**: -1 by default (infinite). Determines how long the effect should last after it begins, in seconds.
+
 ----
 
 ## Default Tokens
@@ -196,6 +211,8 @@ Resets the text to the default speed and color, and end all active effects.
 | {ENDSICK} | Ends the sick effect. |
 | {WAVE} | Moves the text vertically in a sine wave pattern. |
 | {ENDWAVE} | Ends the wave effect. |
+| {WIND} | Simulates a wind effect in the text, as if it was written in a flag. |
+| {ENDWIND} | Ends the wind effect. |
 | {RESET} | Resets the text to the default speed and color, and end all active effects. |
 
 ----
