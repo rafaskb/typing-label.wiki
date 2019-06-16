@@ -15,7 +15,7 @@ Welcome to the typing-label wiki!
   - [**Variables**](https://github.com/rafaskb/typing-label/wiki/Tokens#variables)
   - [**Others**](https://github.com/rafaskb/typing-label/wiki/Tokens#others)
   - [**Complete List**](https://github.com/rafaskb/typing-label/wiki/Tokens#combining-effects)
-  - [**Combining Effects**](https://github.com/rafaskb/typing-label/wiki/Tokens#custom-effects)
+  - [**Combining Effects**](https://github.com/rafaskb/typing-label/wiki/Tokens#combining-effects)
   - [**Custom Effects**](https://github.com/rafaskb/typing-label/wiki/Tokens#custom-effects)
 - [**Fine Tuning**](https://github.com/rafaskb/typing-label/wiki/Fine-Tuning)
 - [**Known Issues**](https://github.com/rafaskb/typing-label/wiki/Known-Issues)
