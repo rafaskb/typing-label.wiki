@@ -70,6 +70,20 @@ label.setTypingListener(new TypingAdapter() {
 stage.add(label);
 ```
 
+It's also possible to have global variables, a good example would be the player's name:
+
+```java
+// Register the global variable when your game starts.
+TypingConfig.GLOBAL_VARS.put("player", "Bob");
+
+// Create some text with tokens
+String text = "Welcome back {VAR=player}, how are you doing?";
+
+// Create a TypingLabel instance with your custom text
+TypingLabel label = new TypingLabel(text, skin);
+```
+
+
 ## Listening to Events:
 
 You can use event tokens to be notified when that exact part of the text is processed. Really handy if you want to spawn fire particles or play a sound when a certain word appears.
