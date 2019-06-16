@@ -300,7 +300,6 @@ The simplest way to solve this problem is by replacing your effects with global 
 TypingConfig.GLOBAL_VARS.put("NEON", "{EASE}{WAVE}{GRADIENT=#66D9E8;#9C27B0}");
 TypingConfig.GLOBAL_VARS.put("ENDNEON", "{ENDGRADIENT}{ENDWAVE}{ENDEASE}");
 
-
 // Create your label using variables
 new TypingLabel("{VAR=NEON}Hello world{VAR=ENDNEON}", skin);
 ```
