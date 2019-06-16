@@ -7,11 +7,16 @@
   - [Sick](#sick)
   - [Wave](#wave)
   - [Wind](#wind)
+  - [Blink](#blink)
+  - [Fade](#fade)
+  - [Gradient](#gradient)
+  - [Rainbow](#rainbow)
 - [Default Tokens](#default-tokens)
 - [Runtime Events](#runtime-events)
 - [Variables](#variables)
 - [Others](#others)
 - [Complete list](#complete-list)
+- [Combining Effects](#combining-effects)
 - [Custom Effects](#custom-effects)
 
 # Introduction
@@ -134,6 +139,60 @@ Simulates a wind effect in the text, as if it was written in a flag. Use **`{END
 > - **intensity**: How strong the wind should be.
 > - **duration**: -1 by default (infinite). Determines how long the effect should last after it begins, in seconds.
 
+
+### BLINK
+
+![](https://github.com/rafaskb/typing-label/blob/master/media/effect-blink.gif?raw=true)
+
+Blinks the entire text in two different colors at once, without interpolation. Use **`{ENDBLINK}`** to end this effect.
+
+> **Usage:** `{BLINK=color1;color2;frequency;threshold}`, or just `{BLINK}`
+> - **color1**: First color of this effect. Can either be a named color or a hexadecimal value.
+> - **color2**: Second color of this effect. Can either be a named color or a hexadecimal value.
+> - **frequency**: How frequently the color pattern should move through the text.
+> - **threshold**: Interpolation point to switch colors. Defaults to 0.5.
+
+
+### FADE
+
+![](https://github.com/rafaskb/typing-label/blob/master/media/effect-fade.gif?raw=true)
+
+Fades the text's color from between colors or alphas. Doesn't repeat itself. Use **`{ENDFADE}`** to end this effect.
+
+> **Usage:** `{FADE=color1;color2;duration}`, or just `{FADE}`
+> - **colorOrAlpha1**: First color or alpha of this effect.*
+> - **colorOrAlpha2**: Second color or alpha of this effect.*
+> - **duration**: Duration of the fade effect, in seconds.
+
+> - _**Note:** The colorOrAlpha variables can either be a named color, a hexadecimal value, or just a transparency value from 0 to 1, which will respect the original color of the glyph._
+
+
+### GRADIENT
+
+![](https://github.com/rafaskb/typing-label/blob/master/media/effect-gradient.gif?raw=true)
+
+Tints the text in a gradient pattern. Use **`{ENDGRADIENT}`** to end this effect.
+
+> **Usage:** `{GRADIENT=color1;color2;distance;frequency}`, or just `{GRADIENT}`
+> - **color1**: First color of this effect. Can either be a named color or a hexadecimal value.
+> - **color2**: Second color of this effect. Can either be a named color or a hexadecimal value.
+> - **distance**: How extensive the rainbow effect should be.
+> - **frequency**: How frequently the color pattern should move through the text.
+
+
+### RAINBOW
+
+![](https://github.com/rafaskb/typing-label/blob/master/media/effect-rainbow.gif?raw=true)
+
+Tints the text in a rainbow pattern. Use **`{ENDRAINBOW}`** to end this effect.
+
+> **Usage:** `{RAINBOW=distance;frequency;saturation;brightness}`, or just `{RAINBOW}`
+> - **distance**: How extensive the rainbow effect should be.
+> - **frequency**: How frequently the color pattern should move through the text.
+> - **saturation**: Color saturation, defaults to 1.
+> - **brightness**: Color brightness, defaults to 1.
+
+
 ----
 
 ## Default Tokens
@@ -213,9 +272,41 @@ Resets the text to the default speed and color, and end all active effects.
 | {ENDWAVE} | Ends the wave effect. |
 | {WIND} | Simulates a wind effect in the text, as if it was written in a flag. |
 | {ENDWIND} | Ends the wind effect. |
+| {BLINK} | Blinks the entire text in two different colors at once, without interpolation. |
+| {ENDBLINK} | Ends the blink effect. |
+| {FADE} | Fades the text's color from between colors or alphas. Doesn't repeat itself. |
+| {ENDFADE} | Ends the fade effect. |
+| {GRADIENT} | Tints the text in a gradient pattern. |
+| {ENDGRADIENT} | Ends the gradient effect. |
+| {RAINBOW} | Tints the text in a rainbow pattern. |
+| {ENDRAINBOW} | Ends the rainbow effect. |
 | {RESET} | Resets the text to the default speed and color, and end all active effects. |
 
 ----
+
+# Combining Effects
+
+Combining tokens is very simple, all you have to do is use more than one per text segment:
+
+```java
+new TypingLabel("{EASE}{WAVE}{GRADIENT=#66D9E8;#9C27B0}Hello world{ENDGRADIENT}{ENDWAVE}{ENDEASE}", skin);
+```
+
+However, that can easily lead to a string that's very hard to read and maintain. It's also difficult to modify effect combinations if you want to use the same set of effects in different places.
+The simplest way to solve this problem is by replacing your effects with global variables:
+
+```java
+// Register your global variables when your game starts
+TypingConfig.GLOBAL_VARS.put("NEON", "{EASE}{WAVE}{GRADIENT=#66D9E8;#9C27B0}");
+TypingConfig.GLOBAL_VARS.put("ENDNEON", "{ENDGRADIENT}{ENDWAVE}{ENDEASE}");
+
+
+// Create your label using variables
+new TypingLabel("{VAR=NEON}Hello world{VAR=ENDNEON}", skin);
+```
+
+This way your strings become much easier to read, and all effects can be changed at the same time in one line.
+
 
 # Custom Effects
 
@@ -245,7 +336,7 @@ public class RandomEffect extends Effect {
     }
 
     @Override
-    protected void onApply(Glyph glyph, int localIndex, float delta) {
+    protected void onApply(TypingGlyph glyph, int localIndex, float delta) {
         // Calculate offset
         float offsetFactor = MathUtils.random() * DEFAULT_DISTANCE * distance;
         float offsetY = getLineHeight() * offsetFactor;
