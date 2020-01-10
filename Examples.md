@@ -97,8 +97,8 @@ String text = "{SPEED=0.25}This is an {EVENT=event_name}example of "
 
 TypingLabel label = new TypingLabel(text, skin);
 
-// Create a TypingListener to listen to events as they're fired
-label.setTypingListener(new TypingListener() {
+// Create a TypingListener or TypingAdapter to listen to events as they're fired
+label.setTypingListener(new TypingAdapter() {
     public void event (String event)  {
         System.out.println("Received text event: " + event);
     }
