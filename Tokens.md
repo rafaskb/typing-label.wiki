@@ -118,7 +118,7 @@ Drips the text in a random pattern, as if the speaker is sick. Use **`{ENDSICK}`
 
 ![](https://github.com/rafaskb/typing-label/blob/master/media/effect-slide.gif?raw=true)
 
-Moves the text horizontally easing it into the final position. Doesn't repeat itself.. Use **`{ENDSLIDE}`** to end this effect.
+Moves the text horizontally easing it into the final position. Doesn't repeat itself. Use **`{ENDSLIDE}`** to end this effect.
 
 > **Usage:** `{SLIDE=distance;intensity;elastic}`, or just `{SLIDE}`
 > - **distance**: How far the letters should move from their original position.
@@ -281,6 +281,8 @@ Resets the text to the default speed and color, and end all active effects.
 | {ENDSHAKE} | Ends the shake effect. |
 | {SICK} | Drips the text in a random pattern, as if the speaker is sick. |
 | {ENDSICK} | Ends the sick effect. |
+| {SLIDE} | Moves the text horizontally easing it into the final position. |
+| {ENDSLIDE} | Ends the slide effect. |
 | {WAVE} | Moves the text vertically in a sine wave pattern. |
 | {ENDWAVE} | Ends the wave effect. |
 | {WIND} | Simulates a wind effect in the text, as if it was written in a flag. |
