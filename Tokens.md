@@ -5,6 +5,7 @@
   - [Jump](#jump)
   - [Shake](#shake)
   - [Sick](#sick)
+  - [Slide](#slide)
   - [Wave](#wave)
   - [Wind](#wind)
   - [Blink](#blink)
@@ -111,6 +112,18 @@ Drips the text in a random pattern, as if the speaker is sick. Use **`{ENDSICK}`
 > - **distance**: How far the letters should move.
 > - **intensity**: How fast the letters should move. Higher values will make them completely random, while lower values will make the movement smooth.
 > - **duration**: -1 by default (infinite). Determines how long the effect should last after it begins, in seconds.
+
+
+### SLIDE
+
+![](https://github.com/rafaskb/typing-label/blob/master/media/effect-slide.gif?raw=true)
+
+Moves the text horizontally easing it into the final position. Doesn't repeat itself.. Use **`{ENDSLIDE}`** to end this effect.
+
+> **Usage:** `{SLIDE=distance;intensity;elastic}`, or just `{SLIDE}`
+> - **distance**: How far the letters should move from their original position.
+> - **intensity**: How fast the letters should move.
+> - **elastic**: Whether or not an elastic interpolation should be used. Can be 0, 1, yes, no, true, false.
 
 
 ### WAVE
