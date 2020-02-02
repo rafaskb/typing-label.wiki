@@ -2,6 +2,7 @@
 - [Text Speed](#text-speed)
 - [Special Effects](#special-effects)
   - [Ease](#ease)
+  - [Hang](#hang)
   - [Jump](#jump)
   - [Shake](#shake)
   - [Sick](#sick)
@@ -77,6 +78,17 @@ Moves the text vertically easing it into the final position. Doesn't repeat itse
 > - **elastic**: Whether or not an elastic interpolation should be used. Can be 0, 1, yes, no, true, false.
 
 
+### HANG
+
+![](https://github.com/rafaskb/typing-label/blob/master/media/effect-hang.gif?raw=true)
+
+Hangs the text in midair and suddenly drops it. Doesn't repeat itself. Use **`{ENDHANG}`** to end this effect.
+
+> **Usage:** `{HANG=distance;intensity}`, or just `{HANG}`
+> - **distance**: How high the letters should be hanged.
+> - **intensity**: How fast the letters should move. Higher values stay in midair for a longer time.
+
+
 ### JUMP
 
 ![](https://github.com/rafaskb/typing-label/blob/master/media/effect-jump.gif?raw=true)
@@ -108,7 +120,7 @@ Shakes the text in a random pattern. Use **`{ENDSHAKE}`** to end this effect.
 
 Drips the text in a random pattern, as if the speaker is sick. Use **`{ENDSICK}`** to end this effect.
 
-> **Usage:** `{SHAKE=distance;intensity;duration}`, or just `{SICK}`
+> **Usage:** `{SICK=distance;intensity;duration}`, or just `{SICK}`
 > - **distance**: How far the letters should move.
 > - **intensity**: How fast the letters should move. Higher values will make them completely random, while lower values will make the movement smooth.
 > - **duration**: -1 by default (infinite). Determines how long the effect should last after it begins, in seconds.
@@ -275,6 +287,8 @@ Resets the text to the default speed and color, and end all active effects.
 | {EVENT} | Fires an event with the same name that can be caught with a `TypingListener`. |
 | {EASE} | Moves the text vertically easing it into the final position. |
 | {ENDEASE} | Ends the ease effect. |
+| {HANG} | Hangs the text in midair and suddenly drops it. |
+| {ENDHANG} | Ends the hang effect. |
 | {JUMP} | Makes the text jump and fall back to the original position, as if there was gravity. |
 | {ENDJUMP} | Ends the jump effect. |
 | {SHAKE} | Shakes the text in a random pattern. |
